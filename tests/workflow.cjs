@@ -137,3 +137,19 @@ assert.deepEqual(r.project.layers[2].clips[3].notes.map(n=>[n.midi,n.start]),[[6
 for(const bad of [[{action:'set',bpm:900}],[{action:'chords',chords:['Hm']}],[{action:'nope'}],[{action:'constructor'}],[{action:'notes',notes:'C4:q | D4'}],[{action:'chords',chords:['C']},{action:'edit',track:'bass',bar:1}],[{action:'chords',bar:32,chords:['C','F']}],[{action:'drums',rows:{kick:'xx'}}]])
   assert.throws(()=>act(bad),/Nothing was changed/,JSON.stringify(bad));
 console.log('PASS: agent actions: chords, numerals, voice leading, bass, arpeggio, notation, edits, takes, rejection');
+
+// Original drum synthesis: registered kit ids, valid, deterministic non-silent WAV files.
+run(fs.readFileSync('dist/drums.js','utf8'));
+const kitmap=val('HIDrums.sampleMap(bytes=>Array.from(bytes.slice(0,44)))');
+assert.equal(Object.keys(kitmap).length,15);
+for(const k of val('HIDrums.KITS'))for(const s of val('HIDrums.SOUNDS')){
+  const bytes=Buffer.from(val('Array.from(HIDrums.create('+JSON.stringify(k)+','+JSON.stringify(s)+'))'));
+  assert.equal(bytes.toString('ascii',0,4),'RIFF');
+  assert.equal(bytes.toString('ascii',8,12),'WAVE');
+  assert.equal(bytes.readUInt32LE(4),bytes.length-8);
+  assert.equal(bytes.readUInt32LE(40),bytes.length-44);
+  assert(bytes.subarray(44).some(b=>b!==0));
+  assert.deepEqual(bytes,Buffer.from(val('Array.from(HIDrums.create('+JSON.stringify(k)+','+JSON.stringify(s)+'))')));
+}
+assert(!fs.readFileSync('dist/hybrid.js','utf8').includes('dough-samples'));
+console.log('PASS: original procedural percussion, 15 valid deterministic WAV sounds and no external drum pack');

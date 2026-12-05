@@ -11,6 +11,7 @@ Static HTML, CSS and classic scripts that share one global scope. No build step.
 | pattern.js | Translates a project and drum grid into Strudel code. Validates every value it writes. |
 | actions.js | Pure song actions for agents: parse musical terms, apply a batch to a copy, describe a song. |
 | app.js | Studio: canvas editor, drafts, arrangement, undo, storage, built-in synth. |
+| drums.js | Deterministic original PCM/WAV percussion generator, compatible with existing kit IDs. |
 | hybrid.js | Strudel loading and playback, drum grid, own samples (IndexedDB). |
 | play.js | Play surface: touch input, immediate sound, takes. |
 | agent.js | The page's end of the local connector. Does nothing on a plain static host. |

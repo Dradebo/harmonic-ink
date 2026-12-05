@@ -4,6 +4,8 @@ A browser instrument for composing on a Tonnetz, a triangular lattice where neig
 related by fifths and thirds. Play it, keep what you like, refine it in an arrangement, or describe
 a change in a chat and watch it happen.
 
+**[Open the live studio](https://harmonic-ink.vercel.app/)** — no account required. The hosted version works without the local chat connector.
+
 ![The studio: a four-track arrangement above the Tonnetz editor](docs/studio.jpg)
 
 ## Author

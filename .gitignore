@@ -1,0 +1,7 @@
+# The connector's key, your song and your exports
+connector-data/
+__pycache__/
+*.pyc
+*.part
+.vercel/
+node_modules/

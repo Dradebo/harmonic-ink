@@ -28,6 +28,19 @@ Before other people use a deployed copy:
 - [ ] Do not upload `connector-data`; it holds your connector key and a copy of your song.
 - [ ] For a private site, set Deployment Protection and check it from a private browser window.
 
+## Updating the live site
+
+1. Run both tests; they must pass: `node tests/workflow.cjs`, `python tests/connector_test.py`.
+2. Note the current production deployment, to roll back to. Back up songs saved on the site.
+3. Link the existing Vercel project (`vercel link`), deploy a preview (`vercel deploy`), check it, then
+   `vercel deploy --prod`. The owner signs in; do not commit `.vercel`.
+4. Check: the play surface opens first, `/play.js` and `/LICENSE.txt` load, `/connector.py` is not found,
+   and a take can be kept.
+5. Connecting the repository for automatic deployment, or making it public, needs the owner's yes.
+
+Account and project identifiers are kept outside this repository, in the owner's private handoff
+document.
+
 ## Moving songs
 
 Browser storage belongs to one address. Commit drafts, choose Project, Save JSON, then Open JSON at

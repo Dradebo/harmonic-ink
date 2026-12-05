@@ -1,11 +1,11 @@
 # Release notes
 
-## 4.0 — Harmonic Ink × Strudel (2026-12-05, not deployed)
+## 4.0 — Harmonic Ink × Strudel (2026-12-05, deployed)
 
 - Layout and usability passes: one-screen desktop studio, editor first on phones, names on hover,
   undo that brings back drafts.
 - Playback through Strudel, with live changes while playing.
-- Drum grid and own samples, saved in the browser.
+- Drum grid with original procedural drum kits and custom samples saved in the browser.
 - Play surface with takes: loop, keep, discard. Notes keep their own timing.
 - Chat control through a local connector, with song actions written in musical terms.
 - Released under the GNU AGPL, version 3 or later.
@@ -21,9 +21,11 @@ Locally: `python connector.py serve`, then <http://localhost:8766>.
 As a static site (for example on Vercel): deploy this folder. `vercel.json` publishes only `dist`.
 The chat connector does not run there.
 
-Before other people use a deployed copy:
+Production: <https://harmonic-ink.vercel.app/> (public, no sign-in required).
 
-- [ ] Make [the repository](https://github.com/Dradebo/harmonic-ink) public, so the app's Source code link works.
+Release checks and deployment precautions:
+
+- [x] Make [the repository](https://github.com/Dradebo/harmonic-ink) public, so the app's Source code link works.
 - [x] Replaced unverified external drum recordings with original procedural percussion (see [NOTICE.md](NOTICE.md)).
 - [ ] Do not upload `connector-data`; it holds your connector key and a copy of your song.
 - [ ] For a private site, set Deployment Protection and check it from a private browser window.
@@ -51,7 +53,7 @@ the new address. Imported samples have to be added again.
 Automated tests pass for the music logic, page workflow and connector. The play surface, Strudel
 playback and chat control were exercised in a desktop browser, including a phone-sized window.
 Not checked: sound quality, timing accuracy of takes played along with the song, physical touch
-devices, MIDI import into a DAW, and a deployed copy of this version.
+devices, or MIDI import into a DAW. The deployed production play surface was opened without sign-in; a chord gesture produced a take, and loop, stop and discard responded correctly.
 
 ## Known limits
 

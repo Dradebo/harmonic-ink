@@ -24,7 +24,7 @@ The chat connector does not run there.
 Before other people use a deployed copy:
 
 - [ ] Make [the repository](https://github.com/Dradebo/harmonic-ink) public, so the app's Source code link works.
-- [ ] Confirm the terms of the drum samples (see [NOTICE.md](NOTICE.md)), or replace them.
+- [x] Replaced unverified external drum recordings with original procedural percussion (see [NOTICE.md](NOTICE.md)).
 - [ ] Do not upload `connector-data`; it holds your connector key and a copy of your song.
 - [ ] For a private site, set Deployment Protection and check it from a private browser window.
 

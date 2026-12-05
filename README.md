@@ -6,6 +6,12 @@ a change in a chat and watch it happen.
 
 ![The studio: a four-track arrangement above the Tonnetz editor](docs/studio.jpg)
 
+## Author
+
+Created and directed by **Atibuni Sean Hillary**. The design idea throughout: playing comes first, only
+the ideas worth keeping move into the arrangement, and a collaborator in the chat helps with the hard
+part of getting them out. Code written with AI assistance; [AUTHORS.md](AUTHORS.md) says who did what.
+
 ## What it does
 
 - **Play surface.** Touch a note or a triangle to hear it. What you play is captured as a take, which

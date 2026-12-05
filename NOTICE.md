@@ -1,7 +1,7 @@
 # Notices
 
 Harmonic Ink × Strudel
-Copyright (C) 2026 the Harmonic Ink author
+Copyright (C) 2026 Atibuni Sean Hillary
 
 This program is free software: you can redistribute it and/or modify it under the terms of the
 GNU Affero General Public License as published by the Free Software Foundation, either version 3

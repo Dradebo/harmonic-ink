@@ -8,6 +8,7 @@ for(const selector of ['.statusbar','#drawer .licence','.take-bar']){
   const host=document.querySelector(selector);
   if(!host)continue;
   const notice=document.createElement('span');notice.className='about';
+  notice.append('© 2026 Atibuni Sean Hillary · ');
   if(SOURCE_URL)notice.append(link(SOURCE_URL,'Source code'),' · ');
   notice.append(link('LICENSE.txt','AGPL-3.0, no warranty'));
   host.append(notice);

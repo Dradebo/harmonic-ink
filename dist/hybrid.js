@@ -3,7 +3,8 @@
 // If Strudel cannot load (offline, blocked), Play falls back to the built-in synth.
 const STRUDEL_SRC='https://unpkg.com/@strudel/web@1.3.0/dist/index.js';
 const STRUDEL_SRI='sha384-Be7toEZy01lox8utUZEOBM2nCd1jVX8R9A3YwfZ7j5kBTv/MKy+LlCbTWqE97W8x';
-const KIT_MAP='https://raw.githubusercontent.com/felixroos/dough-samples/main/tidal-drum-machines.json';
+const kitUrls=[];
+function originalKits(){return HIDrums.sampleMap(bytes=>{const url=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));kitUrls.push(url);return url})}
 const synthPlay=play,synthStop=stop,baseRender=render;
 let engine=null,engineLoading=null,hybridOn=false,loadingPlay=false,frame=null,lastCode='',updateTimer=null,startCycle=0;
 const ownSamples=[],trackSounds=['','','',''];
@@ -41,7 +42,7 @@ function loadEngine(){
     // Strudel publishes its functions as globals; remember the page's own so any it overwrites can be put back.
     const tag=document.createElement('script'),mine=Object.keys(window).filter(k=>typeof window[k]==='function').map(k=>[k,window[k]]);
     tag.src=STRUDEL_SRC;tag.integrity=STRUDEL_SRI;tag.crossOrigin='anonymous';
-    tag.onload=async()=>{try{const repl=await strudel.initStrudel({prebake:()=>strudel.samples(KIT_MAP)});for(const [name,fn] of mine)if(window[name]!==fn)window[name]=fn;await restored;for(const s of ownSamples)await registerSample(s);engine={repl};resolve(engine)}catch(e){reject(e)}};
+    tag.onload=async()=>{try{const repl=await strudel.initStrudel({prebake:()=>strudel.samples(originalKits())});for(const [name,fn] of mine)if(window[name]!==fn)window[name]=fn;await restored;for(const s of ownSamples)await registerSample(s);engine={repl};resolve(engine)}catch(e){reject(e)}};
     tag.onerror=()=>{tag.remove();reject(Error('Strudel did not load'))};
     document.head.append(tag);
   }).catch(e=>{engineLoading=null;throw e});

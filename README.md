@@ -17,7 +17,7 @@ part of getting them out. Code written with AI assistance; [AUTHORS.md](AUTHORS.
 - **Play surface.** Touch a note or a triangle to hear it. What you play is captured as a take, which
   you can loop, keep or discard.
 - **Studio.** Four tracks (harmony, melody, loop, bass), up to 32 bars, drawn on the lattice.
-- **Drums and samples.** A 16-step grid, and your own recordings saved in the browser.
+- **Drums and samples.** A 16-step grid, original synthesized drum kits, and your own recordings saved in the browser.
 - **Sound** through [Strudel](https://strudel.cc), with a built-in synth if it cannot load.
 - **Chat control.** A local connector lets an AI agent read and edit the open song using musical
   terms: chord symbols, Roman numerals, note lengths, voice leading, swing. See [CONNECTOR.md](CONNECTOR.md).

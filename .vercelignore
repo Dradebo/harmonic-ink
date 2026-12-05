@@ -1,0 +1,4 @@
+# Upload only what the website needs.
+/*
+!/dist
+!/vercel.json
